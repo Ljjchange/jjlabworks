@@ -1,0 +1,104 @@
+.footer {
+  padding: 48px clamp(20px, 3.2vw, 64px) 44px;
+  background: #fff;
+  color: #191b1d;
+}
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 42px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+.logo {
+  font: italic 700 40px/1 Georgia, serif;
+  flex-shrink: 0;
+}
+.tagline {
+  padding-left: 22px;
+  border-left: 1px solid #e4e0db;
+  color: #6d717b;
+  font: 14px/1.6 var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: .7px;
+  white-space: nowrap;
+}
+.motto {
+  margin: 0;
+  font: italic 23px/1.4 Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+.socials {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 16px;
+}
+.socialLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 6px;
+  background: #fff;
+  color: #191b1d;
+  font: 12px/1.5 var(--font-geist-mono), ui-monospace, monospace;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.socialLink:last-child .tooltip { left: auto; right: 0; transform: none; }
+.socialLink:hover .tooltip, .socialLink:focus .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+.footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 34px;
+  border-top: 1px solid #e4e0db;
+  color: #6d717b;
+  font: 14px/1.7 var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: .7px;
+}
+.copyright { margin: 0; }
+.navigation { display: flex; flex-wrap: wrap; gap: 32px; }
+.navigation a:hover { color: #191b1d; }
+@media (max-width: 1200px) {
+  .top { grid-template-columns: minmax(0, 1fr) auto; }
+  .motto { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .footer { padding: 36px 20px 32px; }
+  .top { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 28px; }
+  .brand { flex-wrap: wrap; gap: 16px; }
+  .logo { font-size: 36px; }
+  .tagline { padding-left: 16px; font-size: 12px; letter-spacing: 0; }
+  .motto { grid-column: 1; grid-row: auto; font-size: 20px; text-align: left; }
+  .socials { justify-self: start; gap: 12px; }
+  .socialLink:first-child .tooltip { left: 0; transform: none; }
+  .bottom { align-items: flex-start; flex-direction: column; gap: 18px; padding-top: 26px; font-size: 12px; }
+  .copyright { overflow-wrap: anywhere; }
+  .navigation { gap: 28px; }
+}

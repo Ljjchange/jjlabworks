@@ -1,0 +1,147 @@
+/* 可以直接加在 Hero.module.css 的最第一行 */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:wght@500;600&display=swap');
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+  min-height: clamp(420px, 40vw, 600px);
+  color: #073240;
+}
+.art {
+  background: url('/images/hero-window.png') 45% 52% / cover no-repeat;
+  min-width: 0;
+}
+.copy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(30px, 3.4vw, 56px) clamp(28px, 4.1vw, 72px);
+  background:
+    radial-gradient(ellipse at 60% 98%, #ffd3c87a, transparent 44%),
+    radial-gradient(ellipse at 88% 18%, #d7eeeaab, transparent 50%),
+    radial-gradient(ellipse at 46% 78%, #ffd28d9c, transparent 53%),
+    radial-gradient(ellipse at 0% 100%, #f5a498b3, transparent 55%),
+    linear-gradient(115deg, #fce6dc, #fff2d9 58%, #f6f7ec);
+}
+.copy::before, .copy::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.copy::before {
+  inset: 0;
+  background: url('/images/hero-slash.jpg') right center / auto 115% no-repeat;
+  opacity: 0.32; /* 原来是 .2，稍微调高一点点让植物纹理浮现出来 */
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 45%, #000 50%);
+}
+
+.copy::after {
+  width: 65%;
+  height: 40%;
+  right: -5%;
+  bottom: -25%;
+  border-radius: 50%;
+  background: #eaa6b085;
+  filter: blur(25px);
+}
+.content { 
+  width: 100%; 
+  max-width: 620px; /*锁住内容区的黄金阅读宽度 */
+  min-width: 0; 
+}
+.eyebrow {
+  margin: 0 0 clamp(20px, 2.3vw, 34px);
+  font: 400 clamp(10px, 1vw, 14px)/1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: .28em;
+}
+/* .title {
+  margin: 0;
+  font: 400 clamp(30px, 4.8vw, 74px)/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+}
+
+修改 .title per Gemin 2026-NOV-3rd */
+.title {
+  margin: 0;
+  font: 500 clamp(34px, 4.2vw, 64px)/1.08 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+.underline {
+  display: block;
+  width: 88%;
+  height: clamp(12px, 1.4vw, 18px);
+  margin: 4px 0 clamp(18px, 2vw, 26px); /* 增加下边距，让标题和下方正文拉开呼吸感 */
+  fill: none;
+  stroke: #db7664;
+  stroke-width: 3;
+  stroke-linecap: round;
+  
+}
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px;
+}
+.description {
+  margin: 0;
+  color: #202f34;
+  font: 400 clamp(16px, 1.65vw, 24px)/1.4 Arial, Helvetica, sans-serif;
+}
+/*.note {
+  margin: -6px 6px 0 0;
+  font: 400 clamp(13px, 1.3vw, 18px)/1.05 "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  text-align: center;
+  transform: rotate(-7deg);
+}
+ 修改 .note per gemin 2026-NOV-3rd*/
+.note {
+  margin: 4px 12px 0 0;
+  font: 500 clamp(20px, 1.8vw, 26px)/1.1 "Caveat", "Bradley Hand", cursive; /* 手写字体字号要稍微大一点才好看 */
+  color: #2c4a52;
+  opacity: 0.85;
+  text-align: center;
+  transform: rotate(-6deg);
+}
+
+/* 修改 .button 及 .button:hover */
+.button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: clamp(20px, 2.2vw, 32px);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #df6e5b 0%, #c95244 100%);
+  box-shadow: 0 8px 18px rgba(190, 78, 64, 0.24);
+  color: #fff9ee;
+  text-decoration: none; /* 确保去掉 a 标签默认下划线 */
+  font: 500 clamp(14px, 1.15vw, 17px)/1.3 Arial, Helvetica, sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #d46350 0%, #b84638 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(190, 78, 64, 0.32);
+}
+
+
+.button:focus-visible { outline: 2px solid #073240; outline-offset: 5px; }
+@media (max-width: 780px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .art { aspect-ratio: 4 / 3; background-position: center; }
+  .copy { padding: 32px 24px 36px; }
+  .eyebrow { margin-bottom: 22px; font-size: 10px; }
+  .title { font-size: clamp(36px, 8.7vw, 60px); line-height: 1.1; }
+  .underline { height: 12px; margin-bottom: 18px; }
+  .introduction { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .description { font-size: 17px; }
+  .note { justify-self: end; margin: 0 8px 0 0; font-size: 15px; }
+  .button { margin-top: 16px; font-size: 15px; }
+}
