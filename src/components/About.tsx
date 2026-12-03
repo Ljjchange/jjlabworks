@@ -1,5 +1,7 @@
 "use client";
 import { useRef } from "react";
+import { faqs } from "@/src/data/faqs";
+import FaqAccordion from "./FaqAccordion";
 import styles from "./About.module.css";
 
 // Keep short string lists on one line; preserve indentation for longer lists.
@@ -63,7 +65,8 @@ export default function About() {
     <section id="about" className={styles.section} aria-label="About JJ">
       <div className={`faq ${styles.faq}`}>
         <h2>JJ FAQs</h2>
-        <p>Good ideas often start with curiosity and conversation.</p>
+        <p className={styles.faqIntro}>Good ideas often start with curiosity and conversation.</p>
+        <FaqAccordion items={faqs} />
         <button className={styles.faqButton} disabled title="No FAQ page or destination is configured">Explore FAQs →</button>
       </div>
       <div className={styles.profile}>

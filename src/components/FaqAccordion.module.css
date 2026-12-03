@@ -1,0 +1,87 @@
+.accordion {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 28px;
+}
+
+.item {
+  min-width: 0;
+  border: 1px solid #e8e0d7;
+  background: var(--paper, #fffaf3);
+}
+
+.question { margin: 0; }
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 80px;
+  padding: 22px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 clamp(18px, 1.6vw, 24px)/1.45 Georgia, serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.trigger:hover { background: #fffdf9; }
+.symbol {
+  flex-shrink: 0;
+  color: var(--ink, #064c62);
+  font: 400 26px/1 Arial, sans-serif;
+  transition: color 140ms ease;
+}
+.trigger:hover .symbol { color: inherit; }
+.panel { padding: 0 22px 24px; }
+.panel[hidden] { display: none; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid #e8e0d7;
+  padding: 16px 0 20px;
+}
+.textAction {
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #064c62);
+  font: 400 14px/1.4 Arial, sans-serif;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.answerText {
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+  animation: reveal 140ms ease-out;
+}
+.accordion .answerText p {
+  margin: 0 0 1em;
+  color: inherit;
+  font: 400 1.0625rem/1.7 Arial, Helvetica, sans-serif;
+}
+.accordion .answerText p:last-child { margin-bottom: 0; }
+.accordion .answerText a { font-size: inherit; text-decoration: underline; }
+.footer { margin-top: 24px; border-top: 1px solid #e8e0d7; padding-top: 10px; }
+.accordion button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+@keyframes reveal { from { opacity: .5; } to { opacity: 1; } }
+
+@media (max-width: 780px) {
+  .trigger { min-height: 72px; padding: 18px; gap: 14px; font-size: 18px; }
+  .panel { padding: 0 18px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .symbol { transition: none; }
+  .answerText { animation: none; }
+}
