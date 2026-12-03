@@ -1,28 +1,28 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import type { Faq } from "@/src/types/faq";
+import type { Faq, FaqLocale } from "@/src/types/faq";
+import { faqUi } from "@/src/data/faqUi";
 import styles from "./FaqAccordion.module.css";
 
-type ReadingState = {
-  id: string;
-  mode: "short" | "full";
-} | null;
+type ReadingMode = "collapsed" | "short" | "full";
 
-export default function FaqAccordion({ items }: { items: readonly Faq[] }) {
-  const [reading, setReading] = useState<ReadingState>(null);
+export default function FaqAccordion({ items, locale }: { items: readonly Faq[]; locale: FaqLocale }) {
+  const [reading, setReading] = useState<Record<string, ReadingMode>>({});
+  const labels = faqUi[locale];
   const prefix = useId();
   const questionButtons = useRef(new Map<string, HTMLButtonElement>());
 
   return (
-    <div className={styles.accordion}>
-      {[...items].sort((a, b) => a.order - b.order).map((item) => {
-        const isOpen = reading?.id === item.id;
-        const mode = isOpen ? reading.mode : "short";
+    <div className={styles.accordion} lang={locale}>
+      {items.map((item) => {
+        const mode = reading[item.id] ?? "collapsed";
+        const isOpen = mode !== "collapsed";
+        const content = item.translations[locale];
         const questionId = `${prefix}-${item.id}-question`;
         const answerId = `${prefix}-${item.id}-answer`;
         const proseId = `${prefix}-${item.id}-prose`;
-        const paragraphs = mode === "full" ? item.fullStory : item.shortAnswer;
+        const paragraphs = mode === "full" ? content.fullStory : content.shortAnswer;
 
         return (
           <article className={styles.item} key={item.id}>
@@ -37,38 +37,46 @@ export default function FaqAccordion({ items }: { items: readonly Faq[] }) {
                 }}
                 aria-expanded={isOpen}
                 aria-controls={answerId}
-                onClick={() => setReading((current) =>
-                  current?.id === item.id ? null : { id: item.id, mode: "short" }
-                )}
+                onClick={() => setReading((current) => ({
+                  ...current,
+                  [item.id]: (current[item.id] ?? "collapsed") === "collapsed" ? "short" : "collapsed",
+                }))}
               >
-                <span>{item.question}</span>
+                <span>{content.question}</span>
                 <span className={styles.symbol} aria-hidden="true">{isOpen ? "−" : "+"}</span>
               </button>
             </h3>
             <div id={answerId} role="region" aria-labelledby={questionId} hidden={!isOpen} className={styles.panel}>
-              <div className={styles.actions}>
-                <button
-                  type="button"
-                  className={styles.textAction}
-                  aria-controls={proseId}
-                  onClick={() => setReading({ id: item.id, mode: mode === "full" ? "short" : "full" })}
-                >
-                  {mode === "full" ? "Back to short answer" : "Read the full story"}
-                  <span aria-hidden="true"> {mode === "full" ? "←" : "→"}</span>
-                </button>
-              </div>
-              <div id={proseId} className={styles.answerText} key={mode}>
-                {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-              </div>
-              {mode === "full" && (
-                <div className={styles.footer}>
-                  <button type="button" className={styles.textAction} onClick={() => {
-                    setReading(null);
-                    questionButtons.current.get(item.id)?.focus();
-                  }}>
-                    Collapse answer <span aria-hidden="true">↑</span>
-                  </button>
-                </div>
+              {isOpen && (
+                <>
+                  <div className={styles.actions}>
+                    <button
+                      type="button"
+                      className={styles.textAction}
+                      aria-controls={proseId}
+                      onClick={() => setReading((current) => ({
+                        ...current,
+                        [item.id]: current[item.id] === "full" ? "short" : "full",
+                      }))}
+                    >
+                      {mode === "full" ? labels.backToShortAnswer : labels.readFullStory}
+                      <span aria-hidden="true"> {mode === "full" ? "←" : "→"}</span>
+                    </button>
+                  </div>
+                  <div id={proseId} className={styles.answerText} key={`${locale}-${mode}`}>
+                    {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  </div>
+                  {mode === "full" && (
+                    <div className={styles.footer}>
+                      <button type="button" className={styles.textAction} onClick={() => {
+                        setReading((current) => ({ ...current, [item.id]: "collapsed" }));
+                        questionButtons.current.get(item.id)?.focus();
+                      }}>
+                        {labels.collapseAnswer} <span aria-hidden="true">↑</span>
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </article>

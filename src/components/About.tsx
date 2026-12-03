@@ -1,6 +1,8 @@
 "use client";
-import { useRef } from "react";
-import { faqs } from "@/src/data/faqs";
+import { useRef, useState } from "react";
+import { homepageFaqs } from "@/src/data/faqs";
+import { faqUi } from "@/src/data/faqUi";
+import type { FaqLocale } from "@/src/types/faq";
 import FaqAccordion from "./FaqAccordion";
 import styles from "./About.module.css";
 
@@ -53,6 +55,8 @@ function ProfileJson({ full = false }: { full?: boolean }) {
 }
 
 export default function About() {
+  const [faqLocale, setFaqLocale] = useState<FaqLocale>("en");
+  const labels = faqUi[faqLocale];
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const open = (button: HTMLButtonElement) => {
@@ -63,11 +67,17 @@ export default function About() {
 
   return (
     <section id="about" className={styles.section} aria-label="About JJ">
-      <div className={`faq ${styles.faq}`}>
-        <h2>JJ FAQs</h2>
-        <p className={styles.faqIntro}>Good ideas often start with curiosity and conversation.</p>
-        <FaqAccordion items={faqs} />
-        <button className={styles.faqButton} disabled title="No FAQ page or destination is configured">Explore FAQs →</button>
+      <div className={`faq ${styles.faq}`} lang={faqLocale}>
+        <div className={styles.faqHeading}>
+          <h2 lang="en">JJ FAQs</h2>
+          <div className={styles.languageSwitcher} role="group" aria-label={labels.languageSwitcher}>
+            <button type="button" lang="en" aria-pressed={faqLocale === "en"} onClick={() => setFaqLocale("en")}>EN</button>
+            <button type="button" lang="zh-Hans" aria-pressed={faqLocale === "zh-Hans"} onClick={() => setFaqLocale("zh-Hans")}>中文</button>
+          </div>
+        </div>
+        <FaqAccordion items={homepageFaqs} locale={faqLocale} />
+        <p className={styles.faqIntro} lang="en">Good ideas often start with curiosity and conversation.</p>
+        <button className={styles.faqButton} disabled title={labels.noDestination}>{labels.exploreFaqs} <span aria-hidden="true">→</span></button>
       </div>
       <div className={styles.profile}>
         <div className={styles.terminal}>

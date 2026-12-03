@@ -24,7 +24,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font: 400 clamp(18px, 1.6vw, 24px)/1.45 Georgia, serif;
+  font: 400 clamp(18px, 1.6vw, 24px)/1.45 Georgia, "Songti SC", "SimSun", serif;
   text-align: left;
   cursor: pointer;
 }
@@ -52,7 +52,7 @@
   border: 0;
   background: transparent;
   color: var(--ink, #064c62);
-  font: 400 14px/1.4 Arial, sans-serif;
+  font: 400 14px/1.4 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   text-align: left;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -67,7 +67,7 @@
 .accordion .answerText p {
   margin: 0 0 1em;
   color: inherit;
-  font: 400 1.0625rem/1.7 Arial, Helvetica, sans-serif;
+  font: 400 1.0625rem/1.7 Arial, Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .accordion .answerText p:last-child { margin-bottom: 0; }
 .accordion .answerText a { font-size: inherit; text-decoration: underline; }

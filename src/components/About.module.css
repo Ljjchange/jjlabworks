@@ -37,7 +37,22 @@
 .expand { margin: 24px 0 0 18px; padding: 4px 0; border: 0; background: none; color: inherit; font: italic clamp(16px, 1.8vw, 24px)/1.5 var(--font-geist-mono), ui-monospace, monospace; cursor: pointer; }
 .section .faq { min-width: 0; border: 0; padding: 0; }
 .faq h2 { margin: 0 0 26px; font: 700 calc(clamp(30px, 4.8vw, 74px) - 6.6667px)/1.15 Georgia, serif; }
-.section .faq .faqIntro { margin: 0 0 32px; font: normal clamp(20px, 2.3vw, 32px)/1.5 Arial, sans-serif; transform: none; }
+.faqHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 26px; }
+.section .faqHeading h2 { margin: 0; }
+.languageSwitcher { display: flex; flex-wrap: wrap; gap: 4px; }
+.languageSwitcher button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 400 14px/1.5 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.languageSwitcher button[aria-pressed="true"] { border-color: #e8e0d7; background: var(--paper, #fffaf3); text-decoration: underline; text-underline-offset: 4px; }
+.section .faq .faqIntro { margin: 16px 0; font: normal 16px/1.5 Arial, sans-serif; transform: none; }
 .faqButton { padding: 15px 28px; border: 1px solid #ffffffb3; border-radius: 999px; background: linear-gradient(100deg, #85cdd0, #f8d1ae); color: #082d40; box-shadow: 0 9px 16px #493d3033; font: 24px/1.3 Arial, sans-serif; }
 .faqButton:disabled { cursor: not-allowed; }
 .section button:focus-visible { outline: 2px solid #082d40; outline-offset: 5px; }
@@ -67,7 +82,7 @@
   .json { font-size: 14px; padding: 18px 14px; }
   .expand { margin-left: 8px; font-size: 16px; }
   .faq h2 { font-size: calc(clamp(36px, 8.7vw, 60px) - 6.6667px); margin-bottom: 20px; }
-  .section .faq .faqIntro { font-size: 22px; }
+  .faqHeading { margin-bottom: 20px; }
   .faqButton { font-size: 20px; padding: 13px 24px; }
   .dialog .json { font-size: 13px; }
   .modalContent { padding: 10px; }
